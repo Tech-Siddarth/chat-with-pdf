@@ -122,14 +122,18 @@ def test_rag_prompt_and_mocked_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(
         "src.gemini_client.genai.Client",
-        lambda api_key: SimpleNamespace(models=FakeModels()),
+        lambda api_key, vertexai=False: SimpleNamespace(models=FakeModels(), vertexai=vertexai),
     )
 
-    rag = GeminiRAG(api_key="test-key")
+    rag = GeminiRAG(api_key="AIza-test-key")
+    assert rag.client.vertexai is False
     vec = rag.embed_query("Apollo")
     assert vec == [0.1, 0.2, 0.3]
     answer = rag.generate_answer("When did Apollo launch?", [(chunk, 0.912)], personality="Dry & Sarcastic")
     assert "[space.pdf, p. 10]" in answer
+
+    express_rag = GeminiRAG(api_key="AQ.test-express-key")
+    assert express_rag.client.vertexai is True
 
 
 def test_build_system_prompt_includes_personality() -> None:

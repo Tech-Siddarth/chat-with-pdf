@@ -107,7 +107,11 @@ class GeminiRAG:
     ) -> None:
         if not api_key or not api_key.strip():
             raise ValueError("A valid Gemini API key is required.")
-        self.client = genai.Client(api_key=api_key.strip())
+        clean_key = api_key.strip()
+        if clean_key.startswith("AQ."):
+            self.client = genai.Client(vertexai=True, api_key=clean_key)
+        else:
+            self.client = genai.Client(api_key=clean_key)
         self.embedding_model = embedding_model
         self.embedding_dim = embedding_dim
 
