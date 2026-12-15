@@ -100,17 +100,21 @@ def _index_uploaded_files(
 
         st.write(f"Turning {len(chunks)} chunks into suspiciously accurate Gemini embeddings...")
         progress = st.progress(0.0)
-        rag = GeminiRAG(api_key=api_key)
-
-        batch_size = 50
-        all_embeddings: list[list[float]] = []
-        texts = [c.text for c in chunks]
-        for start in range(0, len(texts), batch_size):
-            batch = texts[start : start + batch_size]
-            all_embeddings.extend(
-                rag.embed_texts(batch, task_type="RETRIEVAL_DOCUMENT", batch_size=batch_size)
-            )
-            progress.progress(min((start + len(batch)) / len(texts), 1.0))
+        try:
+            rag = GeminiRAG(api_key=api_key)
+            batch_size = 50
+            all_embeddings: list[list[float]] = []
+            texts = [c.text for c in chunks]
+            for start in range(0, len(texts), batch_size):
+                batch = texts[start : start + batch_size]
+                all_embeddings.extend(
+                    rag.embed_texts(batch, task_type="RETRIEVAL_DOCUMENT", batch_size=batch_size)
+                )
+                progress.progress(min((start + len(batch)) / len(texts), 1.0))
+        except Exception as exc:
+            status.update(label="Embedding failed.", state="error")
+            st.error(f"Could not generate embeddings: {exc}")
+            return
 
         store.add_chunks(chunks, all_embeddings)
         store.save(DATA_DIR)

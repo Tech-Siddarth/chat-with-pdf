@@ -4,7 +4,7 @@ A ready-to-use **Chat with PDF** AI application that lets you upload one or mult
 
 ## Features
 - **Multi-PDF upload & indexing**: Extract page-aware chunks from one or many PDFs at once.
-- **Google Gemini RAG**: Uses `gemini-embedding-001` for semantic retrieval and Gemini chat models (`gemini-3.5-flash-lite`, `gemini-3-flash-preview`, `gemini-3.8-flash`, `gemini-3.1-pro-preview`) for streaming responses.
+- **Google Gemini RAG**: Uses `gemini-embedding-001` for semantic retrieval and Gemini chat models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-4-neon`, `gemini-4-hydrogen`) for streaming responses.
 - **Page citations & source inspector**: Every answer cites `[filename, p. X]` and includes an expandable **Sources & Excerpts** view with similarity scores.
 - **Document filtering & persistence**: Indexed vectors are saved in `data/vector_store/` across restarts, and you can filter questions to specific PDFs or remove individual files.
 

@@ -11,9 +11,9 @@ from src.pdf_processor import PageChunk
 
 AVAILABLE_MODELS = [
     "gemini-3.5-flash-lite",
-    "gemini-3-flash-preview",
     "gemini-3.8-flash",
-    "gemini-3.1-pro-preview",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
 ]
 DEFAULT_CHAT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
@@ -107,11 +107,7 @@ class GeminiRAG:
     ) -> None:
         if not api_key or not api_key.strip():
             raise ValueError("A valid Gemini API key is required.")
-        clean_key = api_key.strip()
-        if clean_key.startswith("AQ."):
-            self.client = genai.Client(vertexai=True, api_key=clean_key)
-        else:
-            self.client = genai.Client(api_key=clean_key)
+        self.client = genai.Client(api_key=api_key.strip())
         self.embedding_model = embedding_model
         self.embedding_dim = embedding_dim
 
